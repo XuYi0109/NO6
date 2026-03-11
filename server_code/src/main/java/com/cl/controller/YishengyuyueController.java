@@ -29,6 +29,7 @@ import com.cl.entity.view.YishengyuyueView;
 
 import com.cl.service.YishengyuyueService;
 import com.cl.service.TokenService;
+import com.cl.service.NotificationService;
 import com.cl.utils.PageUtils;
 import com.cl.utils.R;
 import com.cl.utils.MPUtil;
@@ -47,6 +48,9 @@ import com.cl.utils.CommonUtil;
 public class YishengyuyueController {
     @Autowired
     private YishengyuyueService yishengyuyueService;
+    
+    @Autowired
+    private NotificationService notificationService;
 
 
 
@@ -149,7 +153,14 @@ public class YishengyuyueController {
     public R save(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
         yishengyuyueService.insert(yishengyuyue);
-        return R.ok();
+        
+        // 预约成功后立即发送所有后续提醒
+        boolean notifySuccess = notificationService.sendAllNotificationsAfterBooking(yishengyuyue);
+        if (!notifySuccess) {
+            return R.ok().put("msg", "预约成功，但通知发送失败，系统将自动重试");
+        }
+        
+        return R.ok().put("msg", "预约成功，通知已发送");
     }
     
     /**
@@ -160,7 +171,14 @@ public class YishengyuyueController {
     public R add(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
         yishengyuyueService.insert(yishengyuyue);
-        return R.ok();
+        
+        // 预约成功后立即发送所有后续提醒
+        boolean notifySuccess = notificationService.sendAllNotificationsAfterBooking(yishengyuyue);
+        if (!notifySuccess) {
+            return R.ok().put("msg", "预约成功，但通知发送失败，系统将自动重试");
+        }
+        
+        return R.ok().put("msg", "预约成功，通知已发送");
     }
 
 
