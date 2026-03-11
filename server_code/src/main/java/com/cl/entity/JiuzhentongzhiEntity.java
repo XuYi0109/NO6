@@ -103,6 +103,32 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 					
 	private String tongzhibeizhu;
 	
+	/**
+	 * 通知状态：待发送、已发送、发送失败
+	 */
+					
+	private String zhuangtai;
+	
+	/**
+	 * 重试次数
+	 */
+					
+	private Integer chongshicishu;
+	
+	/**
+	 * 最后发送时间
+	 */
+				
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat 		
+	private Date zuihoufasongshijian;
+	
+	/**
+	 * 发送失败原因
+	 */
+					
+	private String shibaiyuanyin;
+
 
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat
@@ -216,6 +242,54 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 	 */
 	public String getTongzhibeizhu() {
 		return tongzhibeizhu;
+	}
+	/**
+	 * 设置：通知状态
+	 */
+	public void setZhuangtai(String zhuangtai) {
+		this.zhuangtai = zhuangtai;
+	}
+	/**
+	 * 获取：通知状态
+	 */
+	public String getZhuangtai() {
+		return zhuangtai;
+	}
+	/**
+	 * 设置：重试次数
+	 */
+	public void setChongshicishu(Integer chongshicishu) {
+		this.chongshicishu = chongshicishu;
+	}
+	/**
+	 * 获取：重试次数
+	 */
+	public Integer getChongshicishu() {
+		return chongshicishu;
+	}
+	/**
+	 * 设置：最后发送时间
+	 */
+	public void setZuihoufasongshijian(Date zuihoufasongshijian) {
+		this.zuihoufasongshijian = zuihoufasongshijian;
+	}
+	/**
+	 * 获取：最后发送时间
+	 */
+	public Date getZuihoufasongshijian() {
+		return zuihoufasongshijian;
+	}
+	/**
+	 * 设置：发送失败原因
+	 */
+	public void setShibaiyuanyin(String shibaiyuanyin) {
+		this.shibaiyuanyin = shibaiyuanyin;
+	}
+	/**
+	 * 获取：发送失败原因
+	 */
+	public String getShibaiyuanyin() {
+		return shibaiyuanyin;
 	}
 
 }

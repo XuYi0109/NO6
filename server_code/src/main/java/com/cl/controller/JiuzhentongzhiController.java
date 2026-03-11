@@ -28,6 +28,7 @@ import com.cl.entity.JiuzhentongzhiEntity;
 import com.cl.entity.view.JiuzhentongzhiView;
 
 import com.cl.service.JiuzhentongzhiService;
+import com.cl.service.NotificationSendService;
 import com.cl.service.TokenService;
 import com.cl.utils.PageUtils;
 import com.cl.utils.R;
@@ -47,6 +48,8 @@ import com.cl.utils.CommonUtil;
 public class JiuzhentongzhiController {
     @Autowired
     private JiuzhentongzhiService jiuzhentongzhiService;
+    @Autowired
+    private NotificationSendService notificationSendService;
 
 
 
@@ -189,6 +192,44 @@ public class JiuzhentongzhiController {
     public R delete(@RequestBody Long[] ids){
         jiuzhentongzhiService.deleteBatchIds(Arrays.asList(ids));
         return R.ok();
+    }
+    
+    /**
+     * 手动重发通知
+     */
+    @RequestMapping("/retry/{id}")
+    @SysLog("手动重发通知")
+    public R retry(@PathVariable("id") Long id){
+        JiuzhentongzhiEntity tongzhi = jiuzhentongzhiService.selectById(id);
+        if (tongzhi != null) {
+            tongzhi.setChongshicishu(0);
+            tongzhi.setZhuangtai("待发送");
+            tongzhi.setShibaiyuanyin(null);
+            jiuzhentongzhiService.updateById(tongzhi);
+            notificationSendService.sendNotification(tongzhi);
+            return R.ok("重发成功");
+        }
+        return R.error("通知不存在");
+    }
+    
+    /**
+     * 批量重发通知
+     */
+    @RequestMapping("/retryBatch")
+    @Transactional
+    @SysLog("批量重发通知")
+    public R retryBatch(@RequestBody Long[] ids){
+        for (Long id : ids) {
+            JiuzhentongzhiEntity tongzhi = jiuzhentongzhiService.selectById(id);
+            if (tongzhi != null) {
+                tongzhi.setChongshicishu(0);
+                tongzhi.setZhuangtai("待发送");
+                tongzhi.setShibaiyuanyin(null);
+                jiuzhentongzhiService.updateById(tongzhi);
+                notificationSendService.sendNotification(tongzhi);
+            }
+        }
+        return R.ok("批量重发成功");
     }
     
 	

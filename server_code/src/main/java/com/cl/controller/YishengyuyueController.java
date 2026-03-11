@@ -148,7 +148,7 @@ public class YishengyuyueController {
     @SysLog("新增医生预约")
     public R save(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
-        yishengyuyueService.insert(yishengyuyue);
+        yishengyuyueService.saveWithNotification(yishengyuyue);
         return R.ok();
     }
     
@@ -159,7 +159,7 @@ public class YishengyuyueController {
     @RequestMapping("/add")
     public R add(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
-        yishengyuyueService.insert(yishengyuyue);
+        yishengyuyueService.saveWithNotification(yishengyuyue);
         return R.ok();
     }
 

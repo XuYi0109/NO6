@@ -27,14 +27,13 @@ public interface YishengyuyueService extends IService<YishengyuyueEntity> {
    	
    	PageUtils queryPage(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
    	
+   	List<Map<String, Object>> selectValue(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
+   	
+   	List<Map<String, Object>> selectTimeStatValue(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
+   	
+   	List<Map<String, Object>> selectGroup(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
+   	
+   	void saveWithNotification(YishengyuyueEntity yishengyuyue);
    
-    List<Map<String, Object>> selectValue(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
-
-    List<Map<String, Object>> selectTimeStatValue(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
-
-    List<Map<String, Object>> selectGroup(Map<String, Object> params,Wrapper<YishengyuyueEntity> wrapper);
-
-
-
 }
 
